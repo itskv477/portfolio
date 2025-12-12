@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Its KV - Video Editor & Graphic Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 768px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 280px;
+            }
+        }
+        /* FIX FOR FULLSCREEN PORTRAIT VIDEO */
+        video:fullscreen { object-fit: contain !important; }
+        video:-webkit-full-screen { object-fit: contain !important; }
+        video:-moz-full-screen { object-fit: contain !important; }
+        video:-ms-full-screen { object-fit: contain !important; }
+        
+        /* MODAL ANIMATION */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal.is-open { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            max-width: 90%; max-height: 90%; object-fit: contain;
+            user-select: none; box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal.is-open .modal-content { transform: scale(1); }
+        .close-btn {
+            position: absolute; top: 20px; right: 40px; color: #fff;
+            font-size: 40px; font-weight: bold; cursor: pointer;
+            transition: color 0.2s; line-height: 1; padding: 10px;
+        }
+        .close-btn:hover { color: #0284c7; }
+        .overflow-hidden { overflow: hidden !important; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        neutral: { 100: '#fcfaf7', 200: '#f5f1eb', 300: '#e6e0d8', 600: '#7d7163', 800: '#3f372e', 900: '#26201a' },
+                        sky: { 600: '#0284c7', 700: '#0369a1' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-100 text-neutral-800 font-sans">
+
+    <header id="main-header" class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#home" class="text-2xl font-bold text-sky-600">Its Kv</a>
+                <div class="hidden sm:flex sm:space-x-8">
+                    <a href="#home" class="nav-link text-neutral-600 hover:text-sky-600 font-medium transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-neutral-600 hover:text-sky-600 font-medium transition-colors">About</a>
+                    <a href="#skills" class="nav-link text-neutral-600 hover:text-sky-600 font-medium transition-colors">Skills</a>
+                    <a href="#portfolio" class="nav-link text-neutral-600 hover:text-sky-600 font-medium transition-colors">Portfolio</a>
+                    <a href="#contact" class="nav-link text-neutral-600 hover:text-sky-600 font-medium transition-colors">Contact</a>
+                </div>
+                <div class="sm:hidden">
+                    <button id="mobile-menu-button" class="text-neutral-800 focus:outline-none">
+                        <span class="block w-6 h-0.5 bg-neutral-800"></span>
+                        <span class="block w-6 h-0.5 bg-neutral-800 mt-1.5"></span>
+                        <span class="block w-6 h-0.5 bg-neutral-800 mt-1.5"></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden sm:hidden">
+            <a href="#home" class="nav-link block py-2 px-4 text-sm text-neutral-600 hover:bg-neutral-200">Home</a>
+            <a href="#about" class="nav-link block py-2 px-4 text-sm text-neutral-600 hover:bg-neutral-200">About</a>
+            <a href="#skills" class="nav-link block py-2 px-4 text-sm text-neutral-600 hover:bg-neutral-200">Skills</a>
+            <a href="#portfolio" class="nav-link block py-2 px-4 text-sm text-neutral-600 hover:bg-neutral-200">Portfolio</a>
+            <a href="#contact" class="nav-link block py-2 px-4 text-sm text-neutral-600 hover:bg-neutral-200">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="min-h-[calc(100vh-4rem)] flex items-center justify-center text-center bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-neutral-900 mb-4">
+                    Hello, I'm Vivek
+                </h1>
+                <p class="text-2xl md:text-3xl font-medium text-sky-600 mb-8">
+                    Video Editor & Graphic Designer
+                </p>
+                <p class="text-lg text-neutral-600 max-w-xl mx-auto mb-10">
+                    I create compelling visual stories and engaging designs that captivate audiences. Currently crafting experiences with Mlada Brand.
+                </p>
+                <a href="#portfolio" class="nav-link bg-sky-600 text-white font-medium py-3 px-8 rounded-lg text-lg hover:bg-sky-700 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    View My Work
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="scroll-mt-16 py-24 bg-neutral-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-neutral-900 mb-12">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/3">
+                        <div class="w-64 h-64 md:w-80 md:h-80 mx-auto rounded-full overflow-hidden shadow-xl border-4 border-white">
+                            <img src="IMG_0333.jpg" alt="Vivek's Professional Profile Picture" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-semibold text-neutral-900 mb-4">A Passion for Visuals</h3>
+                        <p class="text-lg text-neutral-600 mb-4">
+                            My name is Vivek, and I am a professional Video Editor and Graphic Designer. From my first time opening an editor, I've been fascinated by the power of visuals to tell a story, evoke emotion, and build connections.
+                        </p>
+                        <p class="text-lg text-neutral-600 mb-4">
+                            I thrive in fast-paced environments, having managed multiple shoots and complex editing projects. My work with Mlada Brand has allowed me to sharpen my skills in creating polished, professional content that aligns with brand identity and marketing goals.
+                        </p>
+                        <p class="text-lg text-neutral-600">
+                            Whether it's a dynamic promotional video or a clean, impactful graphic, I am dedicated to delivering high-quality creative work.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="scroll-mt-16 py-24 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-neutral-900 mb-4">My Technical Skills</h2>
+                <p class="text-lg text-neutral-600 text-center mb-12 max-w-2xl mx-auto">
+                    Here's a look at the tools I use to bring ideas to life.
+                </p>
+                <div class="chart-container">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="scroll-mt-16 py-24 bg-neutral-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center text-neutral-900 mb-4">My Work</h2>
+                <p class="text-lg text-neutral-600 text-center mb-12 max-w-2xl mx-auto">
+                    This is a selection of my projects. Use the filters to explore my work in video editing and graphic design.
+                </p>
+                
+                <div id="portfolio-filters" class="flex justify-center space-x-2 md:space-x-4 mb-12">
+                    <button class="filter-btn active:bg-sky-600 bg-sky-600 text-white font-medium py-2 px-6 rounded-full transition-colors" data-filter="all">All</button>
+                    <button class="filter-btn bg-white text-neutral-800 font-medium py-2 px-6 rounded-full transition-colors hover:bg-neutral-300" data-filter="video">Video Editing</button>
+                    <button class="filter-btn bg-white text-neutral-800 font-medium py-2 px-6 rounded-full transition-colors hover:bg-neutral-300" data-filter="graphic">Graphic Design</button>
+                </div>
+
+                <div id="portfolio-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="portfolio-item bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300" data-category="video">
+                        <div class="h-[560px] w-full flex items-center justify-center bg-black">
+                            <video controls muted preload="metadata" class="object-contain w-full h-full">
+                                <source src="bridal-entry.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Luxury Bridal Entry (Kesariya)</h3>
+                            <p class="text-sky-600 font-medium">Video Editing & Slow Motion</p>
+                            <p class="text-neutral-600 text-sm mt-2">A cinematic wedding entry featuring smooth transitions and emotional music syncing.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300" data-category="video">
+                        <div class="h-[560px] w-full flex items-center justify-center bg-black">
+                             <video controls muted preload="metadata" class="object-contain w-full h-full">
+                                <source src="bridal-portrait.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Bridal Portrait Reel</h3>
+                            <p class="text-sky-600 font-medium">Social Media Edit</p>
+                            <p class="text-neutral-600 text-sm mt-2">High-energy reel emphasizing quick, stylistic cuts to the music's rhythm.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300" data-category="video">
+                        <div class="h-[560px] w-full flex items-center justify-center bg-black">
+                            <video controls muted preload="metadata" class="object-contain w-full h-full">
+                                <source src="fashion-lookbook.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Fashion Lookbook</h3>
+                            <p class="text-sky-600 font-medium">Dynamic Effects</p>
+                            <p class="text-neutral-600 text-sm mt-2">Dynamic short-form content showcasing outfit details with strong visual continuity.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300" data-category="video">
+                        <div class="h-[560px] w-full flex items-center justify-center bg-black">
+                             <video controls muted preload="metadata" class="object-contain w-full h-full">
+                                <source src="runway-green.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Runway Collection Showcase</h3>
+                            <p class="text-sky-600 font-medium">Event Videography</p>
+                            <p class="text-neutral-600 text-sm mt-2">Capturing the elegance of the ramp walk with professional stabilization.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300" data-category="video">
+                        <div class="h-[560px] w-full flex items-center justify-center bg-black">
+                             <video controls muted preload="metadata" class="object-contain w-full h-full">
+                                <source src="fashion-week.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Fashion Week Highlights</h3>
+                            <p class="text-sky-600 font-medium">Event Editing</p>
+                            <p class="text-neutral-600 text-sm mt-2">Showcasing the best moments from a recent fashion event.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300" data-category="video">
+                        <div class="h-[560px] w-full flex items-center justify-center bg-black">
+                            <video controls muted preload="metadata" class="object-contain w-full h-full">
+                                <source src="jewelry-showcase.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Traditional Jewelry Showcase</h3>
+                            <p class="text-sky-600 font-medium">Product Videography</p>
+                            <p class="text-neutral-600 text-sm mt-2">Focused editing to draw attention to intricate jewelry details.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 cursor-pointer" data-category="graphic">
+                        <div class="h-[560px] w-full overflow-hidden">
+                            <img src="Sunny The Fashion Photographer 🎥Golden Pack Indoor ShootFollow - @creativesunny_ .Dress - @gag (1).webp" alt="Model in a grey embroidered gown" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Indoor Shoot - Grey Dress</h3>
+                            <p class="text-sky-600 font-medium">Photography / Retouching</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 cursor-pointer" data-category="graphic">
+                        <div class="h-[560px] w-full overflow-hidden">
+                            <img src="Sunny The Fashion Photographer 🎥Golden Pack Indoor ShootFollow - @creativesunny_ .Dress - @gag.webp" alt="Model in a long yellow embroidered dress" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Indoor Shoot - Yellow Dress</h3>
+                            <p class="text-sky-600 font-medium">Fashion Editorial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="scroll-mt-16 py-24 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold text-neutral-900 mb-4">Let's Create Together</h2>
+                <p class="text-lg text-neutral-600 mb-8">
+                    I'm currently available for freelance projects and new opportunities. 
+                    Feel free to reach out to discuss your ideas.
+                </p>
+                <a href="mailto:your.email@example.com" class="inline-block bg-sky-600 text-white font-medium py-3 px-8 rounded-lg text-lg hover:bg-sky-700 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Get In Touch
+                </a>
+                <div class="mt-12 flex justify-center space-x-8">
+                    <a href="#" class="text-neutral-600 hover:text-sky-600 font-medium transition-colors">LinkedIn</a>
+                    <a href="#" class="text-neutral-600 hover:text-sky-600 font-medium transition-colors">Behance</a>
+                    <a href="#" class="text-neutral-600 hover:text-sky-600 font-medium transition-colors">Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-neutral-900 text-neutral-300 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Vivek. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <div id="image-modal" class="modal"> 
+        <span class="close-btn" id="close-modal">&times;</span>
+        <img class="modal-content" id="modal-image-content">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            function closeMobileMenu() {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = href.substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            let headerOffset = document.getElementById('main-header').offsetHeight;
+                            if (headerOffset > 100) headerOffset = 64; 
+                            const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                            const offsetPosition = elementPosition - headerOffset;
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                        closeMobileMenu();
+                    }
+                });
+            });
+
+            const portfolioItems = Array.from(document.querySelectorAll('.portfolio-item'));
+            const filterButtonsContainer = document.getElementById('portfolio-filters');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            filterButtonsContainer.addEventListener('click', (e) => {
+                const targetButton = e.target.closest('button.filter-btn');
+                if (!targetButton) return;
+                const filter = targetButton.dataset.filter;
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active:bg-sky-600', 'bg-sky-600', 'text-white');
+                    btn.classList.add('bg-white', 'text-neutral-800', 'hover:bg-neutral-300');
+                });
+                targetButton.classList.add('active:bg-sky-600', 'bg-sky-600', 'text-white');
+                targetButton.classList.remove('bg-white', 'text-neutral-800', 'hover:bg-neutral-300');
+                portfolioItems.forEach(item => {
+                    const category = item.dataset.category;
+                    if (filter === 'all' || filter === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+
+            const skillsCtx = document.getElementById('skillsChart').getContext('2d');
+            const skillsData = {
+                labels: ['CapCut', 'Adobe Photoshop', 'Canva', 'Filmora'],
+                datasets: [{
+                    label: 'Proficiency Level',
+                    data: [95, 90, 90, 85],
+                    backgroundColor: 'rgba(2, 132, 199, 0.7)',
+                    borderColor: 'rgba(2, 132, 199, 1)',
+                    borderWidth: 1,
+                    borderRadius: 4,
+                }]
+            };
+
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: '#e6e0d8' },
+                        ticks: { color: '#3f372e' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: {
+                            color: '#3f372e',
+                            font: { size: 14, weight: 500 },
+                             callback: function(value, index, values) {
+                                const label = this.getLabelForValue(value);
+                                return label.length > 16 ? label.substring(0, 16) + '...' : label;
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: '#26201a',
+                        callbacks: { label: function(context) { return `Proficiency: ${context.raw}%`; } }
+                    }
+                }
+            };
+
+            new Chart(skillsCtx, {
+                type: 'bar',
+                data: skillsData,
+                options: chartOptions
+            });
+
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    header.classList.add('py-0');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.add('py-4');
+                    header.classList.remove('py-0');
+                }
+            });
+
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-image-content');
+            const closeModal = document.getElementById('close-modal');
+            const graphicItems = document.querySelectorAll('.portfolio-item[data-category="graphic"]');
+            
+            function openModal(src) {
+                modalImg.src = src;
+                modal.classList.add('is-open');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeImageModal() {
+                modal.classList.remove('is-open');
+                setTimeout(() => {
+                    document.body.classList.remove('overflow-hidden');
+                }, 300); 
+            }
+
+            graphicItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const img = item.querySelector('img');
+                    if (img) {
+                        e.preventDefault(); 
+                        openModal(img.src);
+                    }
+                });
+            });
+
+            closeModal.addEventListener('click', closeImageModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeImageModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) closeImageModal();
+            });
+        });
+    </script>
+</body>
+</html>
